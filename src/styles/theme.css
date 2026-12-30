@@ -1,0 +1,119 @@
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #F2EEE8;
+  background: #111318;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #111318;
+  --surface: #191C23;
+  --surface-2: #1F232C;
+  --surface-3: #252A34;
+  --border: #2C313B;
+  --orange: #E87524;
+  --orange-light: #F5A15D;
+  --ivory: #F2EEE8;
+  --muted: #858B98;
+  --green: #239B75;
+  --amber: #E5A13B;
+  --red: #D65B58;
+  --sidebar: 252px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); }
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+/* Topbar popup panels */
+.topbar {
+  position: relative;
+}
+
+.topbar-popup {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 320px;
+  padding: 18px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e8eaf0);
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(20, 25, 40, 0.12);
+  z-index: 100;
+  animation: popupFade 0.18s ease;
+}
+
+.popup-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: var(--text-primary, #202536);
+}
+
+.popup-heading strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.popup-heading button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #737b8c);
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.popup-heading button:hover {
+  background: var(--surface-hover, #f1f3f7);
+}
+
+.topbar-popup input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border, #e2e5ec);
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+  color: var(--text-primary, #202536);
+  background: var(--background, #ffffff);
+  box-sizing: border-box;
+}
+
+.topbar-popup input:focus {
+  border-color: #7565e8;
+  box-shadow: 0 0 0 3px rgba(117, 101, 232, 0.1);
+}
+
+.topbar-popup p {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary, #7c8494);
+}
+
+.topbar-actions button {
+  cursor: pointer;
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-popup {
+    width: min(320px, calc(100vw - 40px));
+    right: 0;
+  }
+}
